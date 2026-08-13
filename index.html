@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrónica Digital | Engenharia & Tecnologia</title>
+    <style>
+        :root {
+            --primary: #004aad;
+            --secondary: #00b4d8;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--secondary);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .services-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--primary);
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-card .content {
+            padding: 1rem;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+
+        form {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #003380;
+        }
+
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Electrónica Digital</div>
+        <nav>
+            <a href="#" onclick="showPage('inicio')">Início</a>
+            <a href="#" onclick="showPage('horarios')">Horários & Atendimento</a>
+            <a href="#" onclick="showPage('agendamento')">Agendar Horário</a>
+            <a href="#" onclick="showPage('contacto')">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- PÁGINA INICIAL -->
+    <div id="inicio" class="page-section active">
+        <section class="hero">
+            <h1>Soluções Integradas de Engenharia e Tecnologia</h1>
+            <p>Montagem de Redes | Internet via Satélite | Reparação Eletrónica & Informática</p>
+        </section>
+
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços</h2>
+            <div class="services-grid">
+                <div class="card">
+                    <h3>Redes de Computadores</h3>
+                    <p>Instalação, estruturação e manutenção de redes locais para empresas e residências.</p>
+                </div>
+                <div class="card">
+                    <h3>Internet via Satélite</h3>
+                    <p>Montagem e configuração de sistemas VSAT e internet de alta velocidade em qualquer localização.</p>
+                </div>
+                <div class="card">
+                    <h3>Reparação de Dispositivos</h3>
+                    <p>Manutenção preventiva e corretiva de equipamentos informáticos, eletrónicos e hardware em geral.</p>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 3rem;">Projetos Recentes</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?auto=format&fit=crop&w=600&q=80" alt="Hardware e Eletrónica">
+                    <div class="content">
+                        <span class="tag">Electrotecnia & Hardware</span>
+                        <h3>Reparação de Placa Principal</h3>
+                        <p>Manutenção avançada em componentes eletrónicos industriais.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80" alt="Redes e Satélite">
+                    <div class="content">
+                        <span class="tag">Informática & Redes</span>
+                        <h3>Infraestrutura de Rede e Satélite</h3>
+                        <p>Montagem de rack corporativo e alinhamento de antena de internet via satélite.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Engenharia Civil">
+                    <div class="content">
+                        <span class="tag">Engenharia Civil</span>
+                        <h3>Passagem de Cablagem Técnica</h3>
+                        <p>Acompanhamento de infraestrutura física para redes em edifícios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE HORÁRIOS -->
+    <div id="horarios" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Dias de Trabalho e Atendimento</h2>
+            <div class="info-box">
+                <h3>Horário de Funcionamento das Instalações</h3>
+                <p><strong>Segunda-feira a Sábado:</strong> 08:00h às 18:00h</p>
+                <p><strong>Domingo:</strong> Encerrado para atendimento presencial comercial.</p>
+                <br>
+                <h3>Atendimento ao Público & Suporte Técnico</h3>
+                <p><strong>Disponibilidade:</strong> 24 Horas por dia / 7 dias por semana (Atendimento telefónico e suporte remoto urgente).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE AGENDAMENTO -->
+    <div id="agendamento" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Marcar Horário / Atendimento</h2>
+            <form onsubmit="alert('Agendamento enviado com sucesso!'); return false;">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" required placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label>Telefone</label>
+                    <input type="tel" required placeholder="Ex: 935348050">
+                </div>
+                <div class="form-group">
+                    <label>Serviço Pretendido</label>
+                    <select required>
+                        <option value="">Selecione um serviço</option>
+                        <option>Montagem de Rede de Computadores</option>
+                        <option>Instalação de Internet via Satélite</option>
+                        <option>Reparação de Dispositivo Informático / Eletrónico</option>
+                        <option>Consultoria de Engenharia / Software</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data Pretendida</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Hora Pretendida</label>
+                    <input type="time" required>
+                </div>
+                <button type="submit">Confirmar Agendamento</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PÁGINA DE CONTACTO -->
+    <div id="contacto" class="page-section">
+        <div class="container">
+            <h2 class="section-title">Fale Connosco</h2>
+            <div class="info-box" style="text-align: center;">
+                <p><strong>Telefone:</strong> 935 348 050</p>
+                <p><strong>E-mail:</strong> carloschipalanga939@gmail.com</p>
+                <p><strong>Localização:</strong> Angola, Huíla, Lubango, Bairro Calumbiro</p>
+            </div>
+
+            <form onsubmit="alert('Mensagem enviada com sucesso!'); return false;">
+                <div class="form-group">
+                    <label>Nome</label>
+                    <input type="text" required placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label>E-mail ou Telefone</label>
+                    <input type="text" required placeholder="Contacto">
+                </div>
+                <div class="form-group">
+                    <label>Mensagem / Comentário</label>
+                    <textarea rows="5" required placeholder="Escreva a sua mensagem..."></textarea>
+                </div>
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; Electrónica Digital - Angola, Huíla, Lubango, Bairro Calumbiro.</p>
+        <p>Contacto: 935348050 | carloschipalanga939@gmail.com</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page-section');
+            pages.forEach(page => page.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
